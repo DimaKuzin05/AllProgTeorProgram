@@ -1,0 +1,65 @@
+=== prepare ===
+Создана учебная структура: workspace
+
+=== scan ===
+[
+  {
+    "name": "log.txt",
+    "relative_path": "log.txt",
+    "size_bytes": 35,
+    "modified": "2026-12-21T14:03:57"
+  },
+  {
+    "name": "notes.txt",
+    "relative_path": "notes.txt",
+    "size_bytes": 65,
+    "modified": "2026-12-21T14:03:57"
+  },
+  {
+    "name": "task.txt",
+    "relative_path": "nested/task.txt",
+    "size_bytes": 54,
+    "modified": "2026-12-21T14:03:57"
+  }
+]
+
+=== pack ===
+Создан пакет: workspace/outbox/team_A__team_B__notes.zip
+
+=== tamper ===
+Создан повреждённый тестовый пакет: workspace/outbox/corrupted_team_A__team_B__notes.zip
+Исходный пакет не изменён.
+
+=== receive corrupted (ожидается отказ) ===
+Traceback (most recent call last):
+  File "file_exchange_starter.py", line 291, in <module>
+    main()
+  File "file_exchange_starter.py", line 282, in main
+    destination = receive_package(args.package, INBOX_DIR, args.recipient)
+                  ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "file_exchange_starter.py", line 221, in receive_package
+    raise ValueError("SHA-256 не совпадает: пакет повреждён")
+ValueError: SHA-256 не совпадает: пакет повреждён
+exit=1
+
+=== receive good ===
+Принято: workspace/inbox/notes.txt
+
+=== report ===
+Отчёт сохранён: workspace/report.csv (файлов: 4)
+
+=== unittest ===
+test_01_scan_filters_and_sorting (test_selfcheck.FileExchangeTests.test_01_scan_filters_and_sorting) ... ok
+test_02_scan_min_size (test_selfcheck.FileExchangeTests.test_02_scan_min_size) ... ok
+test_03_sha256 (test_selfcheck.FileExchangeTests.test_03_sha256) ... ok
+test_04_package_manifest_and_receive (test_selfcheck.FileExchangeTests.test_04_package_manifest_and_receive) ... ok
+test_05_corrupted_package_is_rejected (test_selfcheck.FileExchangeTests.test_05_corrupted_package_is_rejected) ... ok
+test_06_existing_file_is_not_overwritten (test_selfcheck.FileExchangeTests.test_06_existing_file_is_not_overwritten) ... ok
+test_07_wrong_recipient_is_rejected (test_selfcheck.FileExchangeTests.test_07_wrong_recipient_is_rejected) ... ok
+test_08_path_traversal_is_rejected (test_selfcheck.FileExchangeTests.test_08_path_traversal_is_rejected) ... ok
+test_09_report_csv (test_selfcheck.FileExchangeTests.test_09_report_csv) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.019s
+
+OK
